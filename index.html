@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Revue de presse · Novembre 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2305060a%22/%3E%3Ctext x=%2216%22 y=%2224%22 font-size=%2222%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22%232ee6ff%22%3E3%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Définitions SVG partagées -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gradIA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2ee6ff"/><stop offset="1" stop-color="#9d6bff"/>
+    </linearGradient>
+    <filter id="mblur" x="-30%" y="-10%" width="160%" height="120%">
+      <feGaussianBlur id="car-blur" stdDeviation="0 0"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="stage" data-theme="intro" data-bg="intro">
+
+  <!-- Fonds -->
+  <div id="bgs">
+    <div class="bg bg-intro"></div>
+    <div class="bg bg-titre"></div>
+    <div class="bg bg-ia"></div>
+    <div class="bg bg-harass"></div>
+    <div class="bg bg-f1"></div>
+    <div class="bg bg-fin"><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- Réseau de neurones / ligne de départ -->
+  <canvas id="net" class="layer" width="1920" height="1080"></canvas>
+
+  <!-- ===================== 0. INTRO ===================== -->
+  <section class="scene" id="sc-intro"><div class="inner">
+    <div class="chat intro-chat">
+      <div class="chat-head"><span class="spark">✦</span>Nouvelle conversation</div>
+      <div class="chat-box">
+        <div class="chat-text"><span class="typed"></span><span class="caret"></span></div>
+        <div class="chat-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- ===================== 1. TITRE ===================== -->
+  <section class="scene" id="sc-titre"><div class="inner">
+    <h1 class="rec"><span class="rec-in"><span class="rec-n">3</span><span class="rec-w">RECORDS</span></span></h1>
+    <div class="trio">
+      <div class="tcard ia"><span class="emo">🤖</span><span class="lbl">Confiance</span></div>
+      <div class="tcard f1"><span class="emo">🏎️</span><span class="lbl">Jeunesse</span></div>
+      <div class="tcard gta"><span class="emo">💰</span><span class="lbl">Argent</span></div>
+    </div>
+  </div></section>
+
+  <!-- ===================== 2. IA ===================== -->
+  <section class="scene" id="sc-ia"><div class="inner">
+    <div class="kicker"><b>1/3</b><span>Intelligence artificielle</span></div>
+
+    <div class="ia-q">
+      <h2>Harcelé… tu demandes de l'aide à une&nbsp;IA&nbsp;?</h2>
+      <div class="vote"><span class="vbtn yes">OUI</span><span class="vbtn no">NON</span></div>
+    </div>
+
+    <div class="ia-stats">
+      <figure class="gauge g1">
+        <div class="ring">
+          <svg viewBox="0 0 500 500"><circle class="trk" cx="250" cy="250" r="215"/><circle class="arc" cx="250" cy="250" r="215" pathLength="100"/></svg>
+          <div class="val"><span class="num">0</span><small>%</small></div>
+        </div>
+        <figcaption>des jeunes victimes ont déjà demandé de l'aide à une&nbsp;IA</figcaption>
+      </figure>
+      <figure class="gauge g2">
+        <div class="ring">
+          <svg viewBox="0 0 500 500"><circle class="trk" cx="250" cy="250" r="215"/><circle class="arc" cx="250" cy="250" r="215" pathLength="100"/></svg>
+          <div class="val"><span class="num">0</span><small>%</small></div>
+        </div>
+        <figcaption>disent que ça les a aidés</figcaption>
+      </figure>
+    </div>
+
+    <!-- Scène du harcèlement : silhouette stylisée, aucun texte lisible -->
+    <div class="harass">
+      <svg class="teen" viewBox="0 0 800 800" aria-hidden="true">
+        <defs>
+          <radialGradient id="backGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#3a4f8a" stop-opacity=".45"/><stop offset="1" stop-color="#3a4f8a" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="phoneLight" gradientUnits="userSpaceOnUse" cx="505" cy="385" r="270">
+            <stop offset="0" stop-color="#bfe3ff" stop-opacity=".7"/><stop offset=".35" stop-color="#7fb2ff" stop-opacity=".26"/><stop offset="1" stop-color="#7fb2ff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="phoneGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#dff2ff" stop-opacity=".9"/><stop offset=".4" stop-color="#8fc4ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fc4ff" stop-opacity="0"/>
+          </radialGradient>
+          <g id="teenShape">
+            <path d="M232 704 C206 610 214 478 272 384 C292 350 326 334 372 346 C398 380 404 440 398 500 L500 440 C530 422 566 440 566 480 L602 650 C642 660 652 700 620 706 L526 706 L494 562 L470 532 C430 582 382 642 348 694 L344 706 Z"/>
+            <ellipse cx="352" cy="292" rx="80" ry="90" transform="rotate(28 352 292)"/>
+            <path d="M330 372 C360 432 400 492 440 536 C470 552 496 532 502 506 L526 422 C530 402 506 390 492 402 L472 482 C442 462 408 412 388 362 Z"/>
+          </g>
+        </defs>
+        <ellipse cx="420" cy="430" rx="360" ry="330" fill="url(#backGlow)"/>
+        <ellipse cx="430" cy="712" rx="290" ry="20" fill="#000" opacity=".7"/>
+        <use href="#teenShape" fill="#0d0f17"/>
+        <use href="#teenShape" fill="url(#phoneLight)"/>
+        <ellipse cx="412" cy="322" rx="30" ry="42" transform="rotate(28 412 322)" fill="#5d7398" opacity=".75"/>
+        <circle cx="505" cy="385" r="150" fill="url(#phoneGlow)"/>
+        <rect x="488" y="354" width="34" height="62" rx="7" transform="rotate(-38 505 385)" fill="#f2f9ff"/>
+      </svg>
+      <div class="notifs"></div>
+      <div class="deepfake">
+        <div class="df-screen"><canvas width="520" height="560"></canvas><div class="df-frame"><i></i><i></i><i></i><i></i></div></div>
+        <div class="df-word" data-t="DEEPFAKE">DEEPFAKE</div>
+      </div>
+    </div>
+
+    <!-- Le 3018 -->
+    <div class="help">
+      <div class="phone"><div class="phone-in">
+        <div class="ph-num">3018</div>
+        <div class="ph-call"><svg viewBox="0 0 24 24"><path d="M7.2 3.5c.5-.4 1.3-.3 1.7.2l2 2.7c.4.5.3 1.2-.1 1.6L9.4 9.3c.8 2 2.6 3.9 4.7 4.8l1.3-1.4c.4-.4 1.1-.5 1.6-.1l2.7 2c.5.4.6 1.2.2 1.7l-1.4 1.9c-.6.8-1.7 1.1-2.6.8C10 17.4 6.6 14 5 8.4c-.3-1 0-2 .8-2.6z"/></svg></div>
+      </div></div>
+      <div class="help-txt">
+        <p class="h-big"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.5 3.5 7-8"/></svg>Gratuit</p>
+        <p class="h-big"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.5 3.5 7-8"/></svg>Anonyme</p>
+        <p class="h-mid">Pour les victimes de harcèlement</p>
+        <div class="h-legend">
+          <div class="dots"></div>
+          <p>Plus de 7&nbsp;jeunes sur&nbsp;10<br>ne le connaissent pas</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ia-now"><div class="now-num">3018</div><p>Maintenant, vous le connaissez.</p></div>
+  </div></section>
+
+  <!-- ===================== 3. FORMULE 1 ===================== -->
+  <section class="scene" id="sc-f1"><div class="inner">
+    <div class="curb"></div>
+    <div class="kicker"><b>2/3</b><span>Formule 1</span></div>
+
+    <div class="gantry">
+      <div class="g-cables"><i></i><i></i></div>
+      <div class="g-bar"></div>
+      <div class="pods"><div class="pod"><i></i><i></i></div><div class="pod"><i></i><i></i></div><div class="pod"><i></i><i></i></div><div class="pod"><i></i><i></i></div><div class="pod"><i></i><i></i></div></div>
+    </div>
+
+    <div class="f1-main">
+      <div class="tach-pos"><div class="tach">
+        <svg id="tach-svg" viewBox="0 0 680 680"></svg>
+        <div class="t-val"><span class="t-num"><span class="t-roll">16</span></span><span class="t-unit">ANS</span></div>
+      </div></div>
+
+      <figure class="photo"><img alt=""><figcaption></figcaption></figure>
+
+      <div class="f1-panel">
+        <div class="ctag">🏆 Champion du monde de&nbsp;F1</div>
+        <div class="champ">
+          <svg class="flag" viewBox="0 0 280 190" aria-hidden="true">
+            <defs><pattern id="chk" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f4f4f4"/><rect width="20" height="20" fill="#111"/><rect x="20" y="20" width="20" height="20" fill="#111"/></pattern></defs>
+            <rect x="8" y="4" width="12" height="184" rx="5" fill="#d9d9d9"/>
+            <path fill="url(#chk)" stroke="#fff" stroke-width="2" d="M20 12 C80 -6 150 30 270 10 L270 120 C150 140 80 104 20 122 Z">
+              <animate attributeName="d" dur="1.4s" repeatCount="indefinite"
+                values="M20 12 C80 -6 150 30 270 10 L270 120 C150 140 80 104 20 122 Z;
+                        M20 12 C90 32 160 -8 270 22 L270 132 C160 102 90 142 20 122 Z;
+                        M20 12 C80 -6 150 30 270 10 L270 120 C150 140 80 104 20 122 Z"/>
+            </path>
+          </svg>
+          <h2>Champion du monde de&nbsp;F1</h2>
+          <p class="sub">Kimi Antonelli · GP du Mexique · 1<sup>er</sup>&nbsp;novembre&nbsp;2026</p>
+        </div>
+        <div class="young">
+          <h3>Plus jeune champion de&nbsp;l'histoire</h3>
+          <div class="frise">
+            <div class="fr-label">record battu de <b>plus de 3&nbsp;ans</b></div>
+            <div class="fr-brace"></div>
+            <div class="fr-axis"></div>
+            <div class="fr-line"></div>
+            <div class="mk mk-a"><i></i><span><b>Antonelli</b> 20&nbsp;ans</span></div>
+            <div class="mk mk-v"><i></i><span><b>Vettel</b> ancien record</span></div>
+            <div class="fr-cap">âge au moment du titre →</div>
+          </div>
+        </div>
+        <div class="italy">
+          <div class="tricolore"><i></i><i></i><i></i></div>
+          <h3>Premier Italien champion depuis <span class="yr">1953</span></h3>
+          <p class="sub">le dernier : Alberto Ascari</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote"><p>«&nbsp;Son père ne voulait pas qu'il devienne pilote.&nbsp;»</p></div>
+    <div class="letterbox"><i></i><i></i></div>
+  </div></section>
+
+  <!-- ===================== 4. GTA VI ===================== -->
+  <section class="scene" id="sc-gta"><div class="inner">
+    <div class="city">
+      <svg id="city-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="floor-wrap"><div class="floor"><div class="floor-in"><div class="road"></div></div></div></div>
+      <div class="horizon"></div>
+      <svg id="palms-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <div class="city-dim"></div>
+    </div>
+    <div class="kicker"><b>3/3</b><span>Jeux vidéo</span></div>
+
+    <div class="g-title"><h2>GTA&nbsp;VI</h2><p>sorti le 19&nbsp;novembre&nbsp;2026</p></div>
+
+    <div class="g-chrono">
+      <svg class="chrono-ring" viewBox="0 0 800 800" aria-hidden="true">
+        <circle cx="400" cy="400" r="380" fill="none" stroke="#ffd0a0" stroke-width="6"/>
+        <g class="chrono-ticks"></g>
+        <g class="chrono-hand"><line x1="400" y1="400" x2="400" y2="70" stroke="#ff8a3d" stroke-width="10" stroke-linecap="round"/><circle cx="400" cy="400" r="18" fill="#ff8a3d"/></g>
+      </svg>
+      <div class="chrono-digi">00:00:00</div>
+    </div>
+
+    <div class="g-q">
+      <p class="l1">1&nbsp;€ par seconde, jour et nuit.</p>
+      <p class="l2">Combien de temps pour <em>3,79&nbsp;milliards</em>&nbsp;?</p>
+    </div>
+
+    <div class="g-ans"><div class="big">120&nbsp;ANS</div><p>3,79 milliards de secondes ≈ 120 ans</p></div>
+
+    <div class="g-money">
+      <div class="amt"><span class="n">0</span>&nbsp;$</div>
+      <p class="l1">en 1 seule journée</p>
+      <p class="l2">sortie le 19&nbsp;novembre&nbsp;2026</p>
+    </div>
+
+    <div class="g-chart">
+      <p class="c-title">Ventes du 1<sup>er</sup>&nbsp;jour</p>
+      <div class="bar b5"><div class="fill"></div><div class="lab-top">~800&nbsp;millions&nbsp;$</div><div class="lab-bot"><b>GTA V</b><span>1<sup>er</sup> jour · 2013</span></div></div>
+      <div class="bar b6"><div class="fill"></div><div class="lab-side"><b>3,79</b><span>milliards&nbsp;$</span></div><div class="lab-bot"><b>GTA VI</b><span>1<sup>er</sup> jour · 2026</span></div></div>
+      <div class="baseline"></div>
+    </div>
+
+    <div class="g-stamp"><div class="stamp"><span>⚠️ Chiffre annoncé<br>par l'éditeur lui-même</span></div></div>
+  </div></section>
+
+  <!-- ===================== 5. CONCLUSION ===================== -->
+  <section class="scene" id="sc-fin"><div class="inner">
+    <div class="trio fin-trio">
+      <div class="tcard ia"><span class="emo">🤖</span><span class="lbl">Confiance</span><span class="num">25&nbsp;%</span></div>
+      <div class="tcard f1"><span class="emo">🏎️</span><span class="lbl">Jeunesse</span><span class="num">20&nbsp;ans</span></div>
+      <div class="tcard gta"><span class="emo">💰</span><span class="lbl">Argent</span><span class="num">3,79&nbsp;Md$</span></div>
+    </div>
+    <div class="chat fin-chat">
+      <div class="chat-head"><span class="spark">✦</span>Conclusion</div>
+      <div class="chat-box">
+        <div class="chat-text"><span class="typed"></span><span class="caret"></span></div>
+        <div class="chat-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></div>
+      </div>
+    </div>
+    <div class="thanks"><h2>Merci&nbsp;!</h2><p>Des questions&nbsp;?</p></div>
+  </div></section>
+
+  <!-- Couches globales -->
+  <div id="car" aria-hidden="true">
+    <svg viewBox="0 0 1000 260" width="1000" height="260">
+      <g filter="url(#mblur)">
+        <ellipse cx="500" cy="246" rx="460" ry="13" fill="#000" opacity=".55"/>
+        <!-- aileron arrière -->
+        <rect x="44" y="44" width="22" height="122" rx="4" fill="#15161b"/>
+        <rect x="112" y="58" width="12" height="70" fill="#15161b"/>
+        <rect x="30" y="38" width="118" height="18" rx="5" fill="#e10600"/>
+        <rect x="40" y="62" width="104" height="10" rx="4" fill="#f4f4f4"/>
+        <!-- fond plat -->
+        <rect x="120" y="200" width="730" height="12" rx="4" fill="#101114"/>
+        <!-- carrosserie -->
+        <path fill="#e10600" d="M70 152 L70 118 C140 112 200 96 255 80 L300 62 C318 48 352 48 362 62 L374 100 L470 104 C560 108 680 128 800 150 L908 170 L908 184 L640 194 L300 198 L120 192 Z"/>
+        <path fill="#a80000" d="M258 152 C300 130 420 126 524 140 L566 174 L262 182 Z"/>
+        <path fill="#f4f4f4" d="M382 110 C520 114 700 138 884 170 L884 178 C700 150 520 126 382 124 Z"/>
+        <path fill="#15161b" d="M300 62 C318 48 352 48 362 62 L352 70 C340 62 322 62 312 70 Z"/>
+        <!-- aileron avant -->
+        <rect x="818" y="200" width="160" height="12" rx="4" fill="#15161b"/>
+        <rect x="838" y="188" width="128" height="8" rx="3" fill="#f4f4f4"/>
+        <rect x="956" y="168" width="14" height="44" rx="3" fill="#e10600"/>
+        <!-- pilote + halo -->
+        <circle cx="414" cy="94" r="21" fill="#f4f4f4"/>
+        <rect x="414" y="86" width="20" height="9" rx="4" fill="#15161b"/>
+        <path d="M414 76 h18" stroke="#e10600" stroke-width="5"/>
+        <path d="M358 98 C378 70 440 64 474 94" fill="none" stroke="#1d1e24" stroke-width="10" stroke-linecap="round"/>
+        <path d="M458 80 L472 104" stroke="#1d1e24" stroke-width="8" stroke-linecap="round"/>
+        <!-- roues -->
+        <g><circle cx="190" cy="186" r="58" fill="#0c0c0e"/><circle cx="190" cy="186" r="44" fill="none" stroke="#2a2b31" stroke-width="6"/><circle cx="190" cy="186" r="44" fill="none" stroke="#e10600" stroke-width="3"/><circle cx="190" cy="186" r="28" fill="#3a3b42"/><circle cx="190" cy="186" r="9" fill="#9a9ba3"/></g>
+        <g><circle cx="792" cy="192" r="51" fill="#0c0c0e"/><circle cx="792" cy="192" r="38" fill="none" stroke="#2a2b31" stroke-width="6"/><circle cx="792" cy="192" r="38" fill="none" stroke="#e10600" stroke-width="3"/><circle cx="792" cy="192" r="24" fill="#3a3b42"/><circle cx="792" cy="192" r="8" fill="#9a9ba3"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <canvas id="fx" class="layer" width="1920" height="1080"></canvas>
+  <div id="flash"></div>
+  <div id="progress"><i></i></div>
+  <div id="hint">F&nbsp;: plein écran · →&nbsp;/&nbsp;clic&nbsp;: avancer · H&nbsp;: aide</div>
+  <div id="toast"></div>
+
+  <!-- Aide (touche H) -->
+  <div id="help" class="ovl">
+    <h2>Touches</h2>
+    <ul class="keys">
+      <li><kbd>→</kbd><kbd>Espace</kbd><kbd>Page suiv.</kbd><kbd>clic</kbd><span>étape suivante</span></li>
+      <li><kbd>←</kbd><kbd>Page préc.</kbd><kbd>clic droit</kbd><span>étape précédente</span></li>
+      <li><kbd>F</kbd><span>plein écran</span></li>
+      <li><kbd>B</kbd><span>écran noir (encore B pour revenir)</span></li>
+      <li><kbd>S</kbd><span>son activé / coupé (coupé au départ)</span></li>
+      <li><kbd>I</kbd><span>sources</span></li>
+      <li><kbd>Début</kbd><kbd>Fin</kbd><span>aller au début / à la fin</span></li>
+    </ul>
+    <p class="ovl-foot">Échap ou H pour fermer</p>
+  </div>
+
+  <!-- Sources (touche I) -->
+  <div id="sources" class="ovl">
+    <h2>Sources</h2>
+    <div class="src-grid">
+      <section>
+        <h3>IA &amp; harcèlement</h3>
+        <p class="src">Baromètre 2026 e-Enfance / 3018, article de L'Etudiant (Clément Rocher, 5&nbsp;novembre&nbsp;2026)</p>
+        <ul>
+          <li>25&nbsp;% des jeunes victimes ont déjà sollicité une IA</li>
+          <li>83&nbsp;% d'entre eux disent que ça les a aidés</li>
+          <li>Plus de 7 jeunes sur 10 ne connaissent pas le 3018</li>
+          <li>L'IA est utilisée pour fabriquer des deepfakes</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Formule 1</h3>
+        <p class="src">Dépêche AFP</p>
+        <ul>
+          <li>Kimi Antonelli champion du monde le 1<sup>er</sup>&nbsp;novembre&nbsp;2026 au Grand Prix du Mexique, 3<sup>e</sup> derrière Verstappen et Hamilton</li>
+          <li>À 20 ans et 68 jours : record de Vettel battu de plus de 3 ans</li>
+          <li>Premier Italien champion depuis Alberto Ascari en 1953</li>
+          <li>Son père ne voulait pas qu'il soit pilote</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Jeux vidéo</h3>
+        <p class="src">Dépêche AFP, 20&nbsp;novembre&nbsp;2026</p>
+        <ul>
+          <li>GTA VI sorti le 19&nbsp;novembre&nbsp;2026</li>
+          <li>3,79 milliards de dollars de ventes en un jour, selon Take-Two (chiffre de l'éditeur)</li>
+          <li>GTA V : environ 800 millions de dollars le premier jour, en 2013</li>
+        </ul>
+      </section>
+    </div>
+    <p class="ovl-foot">Calcul : 3,79 milliards de secondes ÷ (365,25 × 24 × 3600) ≈ 120 ans · Tous les dessins sont originaux, aucun logo officiel · Échap ou I pour fermer</p>
+  </div>
+</div>
+
+<div id="black"></div>
+
+<script src="assets/photo.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

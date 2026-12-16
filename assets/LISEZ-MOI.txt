@@ -1,0 +1,10 @@
+Dossier « assets » : tes images à toi.
+
+Pour mettre une photo sur la diapo Formule 1 :
+1. Copie ta photo ici (format jpg, png ou webp), par exemple pilote.jpg
+2. Ouvre le fichier photo.js avec le Bloc-notes.
+3. Remplace  window.PHOTO_F1 = "";  par  window.PHOTO_F1 = "pilote.jpg";
+4. Enregistre, puis recharge la présentation (Ctrl + R).
+
+La photo apparaît quand le compteur part sur le côté (« Champion du monde de F1 »).
+Si le nom est vide, rien ne s'affiche et la diapo reste complète.
